@@ -10,6 +10,12 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyTitle>ML.NET Şekil Sınıflandırıcı</AssemblyTitle>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Eğitilmiş model çıktı klasörüne kopyalanır; uygulama Model\ShapeModel.zip yolundan okur -->
+    <None Update="Model\ShapeModel.zip" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>

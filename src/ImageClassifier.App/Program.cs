@@ -3,14 +3,14 @@ namespace ImageClassifier.App;
 static class Program
 {
     /// <summary>
-    ///  The main entry point for the application.
+    /// Uygulamanın giriş noktası.
+    /// İsteğe bağlı argüman: bir görüntü dosyası (açılışta tahmin edilir)
+    /// veya bir klasör (açılışta toplu tahmin yapılır).
     /// </summary>
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+        Application.Run(new MainForm(args.FirstOrDefault()));
+    }
 }
