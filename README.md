@@ -4,7 +4,7 @@ Nesne Tabanlı Programlama (YMH 219) ek uygulama ödevi.
 
 Seçilen bir görüntünün **hangi geometrik şekle ait olduğunu** (Daire, Kare, Üçgen, Yıldız) tahmin eden bir Windows Forms uygulaması. Model, ML.NET ile **kodla** eğitilir. Eğitilen model (`ShapeModel.zip`) uygulamaya eklenir ve tahminler bu modelden alınır. Uygulama tahmin edilen kategoriyi, güven skorunu ve tüm sınıfların olasılıklarını gösterir.
 
-**Öğrenci:** `<Ad Soyad>` — `<Öğrenci No>`
+**Öğrenci:** Ahmet Akif Yılmaz — 250542011
 
 ---
 
