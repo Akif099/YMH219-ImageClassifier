@@ -1,0 +1,21 @@
+
+Kategoriler      : Kare, Daire, Yıldız, Üçgen
+Eğitim / Test    : 1585 / 415 görüntü
+Micro doğruluk   : %95,18
+Macro doğruluk   : %95,23
+Log-loss         : 0,1730
+Süre             : 1,9 sn
+
+
+Confusion table
+          ||================================
+PREDICTED ||     0 |     1 |     2 |     3 | Recall
+TRUTH     ||================================
+0.   Kare ||   102 |     4 |     2 |     0 | 0,9444
+1.  Daire ||     1 |   102 |     1 |     0 | 0,9808
+2. Yıldız ||     3 |     4 |   100 |     1 | 0,9259
+3.  Üçgen ||     1 |     1 |     2 |    91 | 0,9579
+          ||================================
+Precision ||0,9533 |0,9189 |0,9524 |0,9891 |
+
+Model kaydedildi : C:\Users\Hp\Desktop\YMH219-ImageClassifier\src\ImageClassifier.App\Model\ShapeModel.zip
