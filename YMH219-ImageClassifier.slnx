@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ImageClassifier.App/ImageClassifier.App.csproj" />
+    <Project Path="src/ImageClassifier.Core/ImageClassifier.Core.csproj" />
+    <Project Path="src/ImageClassifier.Training/ImageClassifier.Training.csproj" />
+  </Folder>
+</Solution>
