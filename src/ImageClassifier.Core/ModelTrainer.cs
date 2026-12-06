@@ -52,14 +52,20 @@ public class ModelTrainer
 
     /// <summary>
     /// Görüntü işleme + sınıflandırma hattı:
-    /// etiket → anahtar, görüntüyü yükle, 32x32'ye küçült, pikselleri [0,1] aralığında
-    /// özellik vektörüne çevir, çok sınıflı lojistik regresyon (L-BFGS) ile eğit.
+    /// etiket → anahtar, görüntüyü yükle, 32x32'ye küçült, gri tonlamaya çevir,
+    /// pikselleri özellik vektörüne çevir, her görüntüyü kendi içinde kontrast-normalize et
+    /// (renk/parlaklık farkı önemsizleşir, şeklin kendisi öne çıkar),
+    /// çok sınıflı lojistik regresyon (L-BFGS) ile eğit.
     /// </summary>
     private IEstimator<ITransformer> BuildPipeline() =>
         _mlContext.Transforms.Conversion.MapValueToKey(outputColumnName: "LabelKey", inputColumnName: nameof(ModelInput.Label))
             .Append(_mlContext.Transforms.LoadImages(outputColumnName: "Image", imageFolder: "", inputColumnName: nameof(ModelInput.ImagePath)))
             .Append(_mlContext.Transforms.ResizeImages(outputColumnName: "ImageResized", ImageSettings.Width, ImageSettings.Height, inputColumnName: "Image"))
-            .Append(_mlContext.Transforms.ExtractPixels(outputColumnName: "Features", inputColumnName: "ImageResized", scaleImage: 1f / 255f))
+            .Append(_mlContext.Transforms.ConvertToGrayscale(outputColumnName: "ImageGray", inputColumnName: "ImageResized"))
+            .Append(_mlContext.Transforms.ExtractPixels(outputColumnName: "Pixels", inputColumnName: "ImageGray",
+                colorsToExtract: Microsoft.ML.Transforms.Image.ImagePixelExtractingEstimator.ColorBits.Red, scaleImage: 1f / 255f))
+            .Append(_mlContext.Transforms.NormalizeGlobalContrast(outputColumnName: "Features", inputColumnName: "Pixels",
+                ensureZeroMean: true, ensureUnitStandardDeviation: true))
             .Append(_mlContext.MulticlassClassification.Trainers.LbfgsMaximumEntropy(labelColumnName: "LabelKey", featureColumnName: "Features"))
             .Append(_mlContext.Transforms.Conversion.MapKeyToValue(outputColumnName: "PredictedLabel", inputColumnName: "PredictedLabel"));
 
